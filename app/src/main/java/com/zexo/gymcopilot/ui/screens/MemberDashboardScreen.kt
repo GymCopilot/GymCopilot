@@ -498,63 +498,7 @@ fun MemberDashboardScreen(
                         licensePayer = licensePayer,
                         gymLicenseVence = gymLicenseVence,
                         onPayClick = {
-                            scope.launch {
-                                val gymNameVal = gymName.ifBlank { "Gym_Copilot" }
-                                val gymId = gymNameVal.lowercase().replace(Regex("[^a-z0-9]"), "_")
-                                val activeMemberEmail = currentMember?.email ?: dataStoreManager.getUserEmail().first()
-
-                                if (licensePayer == "admin") {
-                                    val activePlanId = currentMember?.planId ?: ""
-                                    val activePlanPrice = plans.find { it.id == activePlanId || it.name.equals(currentMember?.planType, ignoreCase = true) }?.price ?: 0.0
-
-                                    if (activePlanPrice <= 0.0) {
-                                        Toast.makeText(context, "No tienes un plan de membresía asignado. Contacta a la administración del gimnasio.", Toast.LENGTH_LONG).show()
-                                        return@launch
-                                    }
-
-                                    val repo = repository ?: AttendanceRepository(NetworkModule.getApiService(gymApiUrl), dataStoreManager)
-                                    val result = repo.createMercadoPagoPreference(
-                                        gymId = gymId,
-                                        gymName = gymNameVal,
-                                        memberEmail = activeMemberEmail,
-                                        planId = activePlanId,
-                                        amount = activePlanPrice,
-                                        operationType = "MEMBERSHIP",
-                                        paymentModality = licensePayer,
-                                        isSubscription = true,
-                                        title = "Cuota Membresía - $gymNameVal"
-                                    )
-
-                                    if (result.isSuccess && (result.getOrNull() ?: "").isNotBlank()) {
-                                        val url = result.getOrNull()!!
-                                        SecurityUtils.openMercadoPagoUrl(context, url)
-                                    } else {
-                                        val err = result.exceptionOrNull()?.message ?: "Error al generar cobro de membresía"
-                                        Toast.makeText(context, err, Toast.LENGTH_LONG).show()
-                                    }
-                                } else {
-                                    val repo = repository ?: AttendanceRepository(NetworkModule.getApiService(gymApiUrl), dataStoreManager)
-                                    val result = repo.createMercadoPagoPreference(
-                                        gymId = gymId,
-                                        gymName = gymNameVal,
-                                        memberEmail = activeMemberEmail,
-                                        planId = "gym_license",
-                                        amount = 0.0,
-                                        operationType = "APP_LICENSE",
-                                        paymentModality = "member_all",
-                                        isSubscription = true,
-                                        title = "Licencia App - $gymNameVal"
-                                    )
-
-                                    if (result.isSuccess && (result.getOrNull() ?: "").isNotBlank()) {
-                                        val url = result.getOrNull()!!
-                                        SecurityUtils.openMercadoPagoUrl(context, url)
-                                    } else {
-                                        val err = result.exceptionOrNull()?.message ?: "Error al generar cobro de licencia"
-                                        Toast.makeText(context, err, Toast.LENGTH_LONG).show()
-                                    }
-                                }
-                            }
+                            showBankTransferDialog = true
                         },
                         onAppLicensePayClick = {
                             scope.launch {
