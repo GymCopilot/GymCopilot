@@ -196,7 +196,22 @@ fun MemberDashboardSharedScreen(
         }
     }
 
+    var membershipPayAmount by remember { mutableStateOf(0.0) }
+
     val onMembresiaPayClickAction: () -> Unit = {
+        val trimmedPlan = activePlanName.trim()
+        var resolvedPrice = subscriptionPlans.find {
+            it.name.trim().equals(trimmedPlan, ignoreCase = true) ||
+            it.id.trim().equals(trimmedPlan, ignoreCase = true) ||
+            it.name.trim().lowercase().contains(trimmedPlan.lowercase()) ||
+            trimmedPlan.lowercase().contains(it.name.trim().lowercase())
+        }?.price ?: 0.0
+
+        if (resolvedPrice <= 0.0 && subscriptionPlans.isNotEmpty()) {
+            resolvedPrice = subscriptionPlans.first().price
+        }
+
+        membershipPayAmount = if (resolvedPrice > 0.0) resolvedPrice else 0.0
         showBankTransferDialog = true
     }
 
@@ -1153,12 +1168,12 @@ fun MemberDashboardSharedScreen(
                                 .padding(14.dp)
                         ) {
                             Column {
-                                Text("Plan:", color = PrimaryTurquoise, fontSize = 11.sp, fontWeight = FontWeight.Bold)
+                                Text("Plan / Monto:", color = PrimaryTurquoise, fontSize = 11.sp, fontWeight = FontWeight.Bold)
                                 Spacer(Modifier.height(4.dp))
                                 Text(
-                                    text = activePlanName.ifBlank { "Membresía" },
+                                    text = "${activePlanName.ifBlank { "Membresía" }} ($${membershipPayAmount})",
                                     color = TextWhite,
-                                    fontSize = 16.sp,
+                                    fontSize = 15.sp,
                                     fontWeight = FontWeight.Black
                                 )
                             }
