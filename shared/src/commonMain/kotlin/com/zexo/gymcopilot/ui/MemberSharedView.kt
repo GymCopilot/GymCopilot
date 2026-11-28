@@ -25,6 +25,8 @@ import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.painter.Painter
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalClipboardManager
+import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
@@ -1132,6 +1134,13 @@ fun MemberDashboardSharedScreen(
     }
 
     if (showBankTransferDialog) {
+        val clipboardManager = LocalClipboardManager.current
+        val formattedPrice = if (membershipPayAmount > 0) {
+            if (membershipPayAmount % 1.0 == 0.0) "$${membershipPayAmount.toLong()}" else "$${membershipPayAmount}"
+        } else {
+            "según plan"
+        }
+
         AlertDialog(
             onDismissRequest = { showBankTransferDialog = false },
             containerColor = Color(0xFF081C24),
@@ -1168,12 +1177,12 @@ fun MemberDashboardSharedScreen(
                                 .padding(14.dp)
                         ) {
                             Column {
-                                Text("Plan / Monto:", color = PrimaryTurquoise, fontSize = 11.sp, fontWeight = FontWeight.Bold)
+                                Text("Monto a Pagar:", color = PrimaryTurquoise, fontSize = 11.sp, fontWeight = FontWeight.Bold)
                                 Spacer(Modifier.height(4.dp))
                                 Text(
-                                    text = "${activePlanName.ifBlank { "Membresía" }} ($${membershipPayAmount})",
+                                    text = formattedPrice,
                                     color = TextWhite,
-                                    fontSize = 15.sp,
+                                    fontSize = 18.sp,
                                     fontWeight = FontWeight.Black
                                 )
                             }
@@ -1200,17 +1209,33 @@ fun MemberDashboardSharedScreen(
                         }
                     }
 
-                    Button(
-                        onClick = {
-                            openExternalUrl("https://www.mercadopago.com.ar")
-                        },
-                        colors = ButtonDefaults.buttonColors(containerColor = PrimaryTurquoise),
-                        shape = RoundedCornerShape(12.dp),
-                        modifier = Modifier.fillMaxWidth().height(48.dp)
-                    ) {
-                        Icon(Icons.AutoMirrored.Filled.OpenInNew, contentDescription = null, modifier = Modifier.size(18.dp), tint = Color.Black)
-                        Spacer(Modifier.width(8.dp))
-                        Text("Abrir Mercado Pago", color = Color.Black, fontWeight = FontWeight.Bold)
+                    if (userBankAccount.isNotBlank()) {
+                        Button(
+                            onClick = {
+                                clipboardManager.setText(AnnotatedString(userBankAccount))
+                            },
+                            colors = ButtonDefaults.buttonColors(containerColor = PrimaryTurquoise),
+                            shape = RoundedCornerShape(12.dp),
+                            modifier = Modifier.fillMaxWidth().height(48.dp)
+                        ) {
+                            Icon(Icons.Default.ContentCopy, contentDescription = null, modifier = Modifier.size(18.dp), tint = Color.Black)
+                            Spacer(Modifier.width(8.dp))
+                            Text("Copiar Alias", color = Color.Black, fontWeight = FontWeight.Bold)
+                        }
+
+                        Button(
+                            onClick = {
+                                clipboardManager.setText(AnnotatedString(userBankAccount))
+                                openExternalUrl("https://www.mercadopago.com.ar")
+                            },
+                            colors = ButtonDefaults.buttonColors(containerColor = PrimaryTurquoise),
+                            shape = RoundedCornerShape(12.dp),
+                            modifier = Modifier.fillMaxWidth().height(48.dp)
+                        ) {
+                            Icon(Icons.Default.OpenInNew, contentDescription = null, modifier = Modifier.size(18.dp), tint = Color.Black)
+                            Spacer(Modifier.width(8.dp))
+                            Text("Abrir Mercado Pago", color = Color.Black, fontWeight = FontWeight.Bold)
+                        }
                     }
                 }
             },
