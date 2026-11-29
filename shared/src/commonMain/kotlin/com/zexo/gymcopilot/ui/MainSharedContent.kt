@@ -570,6 +570,11 @@ fun MainAppView(
     var unreadChatCount by remember { mutableIntStateOf(0) }
     val isWeb = remember { isWebTarget() }
 
+    var accentColorInt by remember { mutableStateOf(readLocalStorageFlag("gym_accent_color")?.toIntOrNull()) }
+    var bottomNavBgColorInt by remember { mutableStateOf(readLocalStorageFlag("gym_bottom_nav_bg_color")?.toIntOrNull()) }
+    val accentColor = if (accentColorInt != null && accentColorInt != 0) Color(accentColorInt!!) else PrimaryTurquoise
+    val bottomNavBgColor = if (bottomNavBgColorInt != null && bottomNavBgColorInt != 0) Color(bottomNavBgColorInt!!) else Color(0xFF00151C)
+
     LaunchedEffect(gymName, userRole) {
         val localData = readLocalMemberProfile()
         val gymUrl = localData?.gymApiUrl.orEmpty().ifBlank { LockConfig.activeApiUrl }
@@ -579,9 +584,38 @@ fun MainAppView(
         val paramChar = if (gymUrl.contains("?")) "&" else "?"
         val ssParam = if (ssId.isNotBlank()) "&spreadsheetId=$ssId" else ""
         val chatsUrl = "$gymUrl${paramChar}type=chats&gymId=$gymIdVal$ssParam"
+        val configUrl = "$gymUrl${paramChar}type=config&gymId=$gymIdVal$ssParam"
 
         while (true) {
             try {
+                val configResp = GymKtorApiClient.getData(configUrl)
+                if (configResp.isNotBlank() && configResp.contains("success")) {
+                    val jsonElem = GymKtorApiClient.jsonInstance.parseToJsonElement(configResp) as? JsonObject
+                    val arr = jsonElem?.get("data") as? JsonArray
+                    if (arr != null) {
+                        for (i in 0 until arr.size) {
+                            val row = arr[i] as? JsonArray
+                            if (row != null && row.size > 0 && row[0].jsonPrimitive.content == "GYM_CONFIG") {
+                                if (row.size > 8) {
+                                    val c = row[8].jsonPrimitive.content.toIntOrNull()
+                                    if (c != null && c != 0) {
+                                        accentColorInt = c
+                                        saveLocalStorageFlag("gym_accent_color", c.toString())
+                                    }
+                                }
+                                if (row.size > 19) {
+                                    val n = row[19].jsonPrimitive.content.toIntOrNull()
+                                    if (n != null && n != 0) {
+                                        bottomNavBgColorInt = n
+                                        saveLocalStorageFlag("gym_bottom_nav_bg_color", n.toString())
+                                    }
+                                }
+                                break
+                            }
+                        }
+                    }
+                }
+
                 val responseText = GymKtorApiClient.getData(chatsUrl)
                 if (responseText.isNotBlank() && responseText.contains("success")) {
                     val jsonElement = GymKtorApiClient.jsonInstance.parseToJsonElement(responseText)
@@ -634,6 +668,8 @@ fun MainAppView(
                 userRole = userRole,
                 selectedTab = selectedTab,
                 unreadChatCount = unreadChatCount,
+                accentColor = accentColor,
+                bottomNavBgColor = bottomNavBgColor,
                 onTabSelected = { index ->
                     selectedTab = index
                     val items = when (userRole) {
@@ -735,12 +771,10 @@ fun RoleNavigationBar(
     userRole: String,
     selectedTab: Int,
     unreadChatCount: Int = 0,
+    accentColor: Color = PrimaryTurquoise,
+    bottomNavBgColor: Color = Color(0xFF00151C),
     onTabSelected: (Int) -> Unit
 ) {
-    val navBgColorInt = readLocalStorageFlag("gym_bottom_nav_bg_color")?.toIntOrNull()
-    val accentColorInt = readLocalStorageFlag("gym_accent_color")?.toIntOrNull()
-    val bottomNavBgColor = if (navBgColorInt != null && navBgColorInt != 0) Color(navBgColorInt) else Color(0xFF00151C)
-    val accentColor = if (accentColorInt != null && accentColorInt != 0) Color(accentColorInt) else PrimaryTurquoise
 
     val items = when (userRole) {
         "admin" -> listOf("Home", "Store", "Clientes", "Profesores", "Config")

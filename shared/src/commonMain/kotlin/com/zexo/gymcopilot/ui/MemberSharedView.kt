@@ -769,6 +769,9 @@ fun MemberDashboardSharedScreen(
                                 iconPainter = painterResource(Res.drawable.qr_code),
                                 iconBg = Color(0xFF00363A),
                                 iconTint = PrimaryTurquoise,
+                                containerShape = containerShape,
+                                accentColor = accentColor,
+                                containerColor = buttonBgColor,
                                 modifier = Modifier.weight(1f)
                             ) {
                                 showQrDialog = true
@@ -779,6 +782,9 @@ fun MemberDashboardSharedScreen(
                                 iconVector = Icons.Default.QrCodeScanner,
                                 iconBg = Color(0xFF0D2E21),
                                 iconTint = Color(0xFF00C853),
+                                containerShape = containerShape,
+                                accentColor = accentColor,
+                                containerColor = buttonBgColor,
                                 modifier = Modifier.weight(1f)
                             ) {
                                 launchQrScanner { cleanCode ->
