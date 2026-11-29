@@ -575,6 +575,10 @@ fun MainAppView(
     val accentColor = if (accentColorInt != null && accentColorInt != 0) Color(accentColorInt!!) else PrimaryTurquoise
     val bottomNavBgColor = if (bottomNavBgColorInt != null && bottomNavBgColorInt != 0) Color(bottomNavBgColorInt!!) else Color(0xFF00151C)
 
+    val bgInt = readLocalStorageFlag("gym_bg_color")?.toIntOrNull()
+    val customBgColor = if (bgInt != null && bgInt != 0) Color(bgInt) else null
+    val currentBgBrush = if (customBgColor != null) Brush.verticalGradient(listOf(customBgColor, customBgColor)) else GymBackgroundGradient
+
     LaunchedEffect(gymName, userRole) {
         val localData = readLocalMemberProfile()
         val gymUrl = localData?.gymApiUrl.orEmpty().ifBlank { LockConfig.activeApiUrl }
@@ -601,6 +605,12 @@ fun MainAppView(
                                     if (c != null && c != 0) {
                                         accentColorInt = c
                                         saveLocalStorageFlag("gym_accent_color", c.toString())
+                                    }
+                                }
+                                if (row.size > 9) {
+                                    val bg = row[9].jsonPrimitive.content.toIntOrNull()
+                                    if (bg != null && bg != 0) {
+                                        saveLocalStorageFlag("gym_bg_color", bg.toString())
                                     }
                                 }
                                 if (row.size > 19) {
@@ -651,6 +661,9 @@ fun MainAppView(
         }
     }
 
+    val isStoreTab = selectedTab == 1
+    val bgModifier = if (isStoreTab) Modifier.background(Color.White) else Modifier.background(currentBgBrush)
+
     Scaffold(
         topBar = {
             Column {
@@ -689,6 +702,7 @@ fun MainAppView(
         Box(
             modifier = Modifier
                 .fillMaxSize()
+                .then(bgModifier)
                 .padding(innerPadding)
         ) {
             when (userRole) {
@@ -706,8 +720,11 @@ fun HeaderBar(
     userRole: String,
     onRoleClick: () -> Unit
 ) {
+    val navBgColorInt = readLocalStorageFlag("gym_bottom_nav_bg_color")?.toIntOrNull()
+    val bottomNavBgColor = if (navBgColorInt != null && navBgColorInt != 0) Color(navBgColorInt) else Color(0xFF00151C)
+
     Surface(
-        color = Color(0xFF00151C),
+        color = bottomNavBgColor,
         tonalElevation = 8.dp,
         modifier = Modifier.fillMaxWidth()
     ) {
