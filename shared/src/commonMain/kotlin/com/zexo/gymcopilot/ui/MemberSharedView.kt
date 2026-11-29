@@ -22,6 +22,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ImageBitmap
+import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.painter.Painter
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.layout.ContentScale
@@ -94,6 +95,16 @@ fun MemberDashboardSharedScreen(
     var activeNextRenewalDate by remember { mutableLongStateOf(0L) }
     var activePlanName by remember { mutableStateOf("No asignado") }
     var activeAssignedTrainer by remember { mutableStateOf("") }
+
+    // APARIENCIA Y SKIN DINÁMICO (Sincronizado con Android)
+    var accentColorInt by remember { mutableStateOf(readLocalStorageFlag("gym_accent_color")?.toIntOrNull()) }
+    var bgColorInt by remember { mutableStateOf(readLocalStorageFlag("gym_bg_color")?.toIntOrNull()) }
+    var buttonStyleInt by remember { mutableStateOf(readLocalStorageFlag("gym_button_style")?.toIntOrNull() ?: 1) }
+    var buttonBgColorInt by remember { mutableStateOf(readLocalStorageFlag("gym_button_bg_color")?.toIntOrNull()) }
+
+    val accentColor = if (accentColorInt != null && accentColorInt != 0) Color(accentColorInt!!) else PrimaryTurquoise
+    val containerShape = getButtonStyleShape(buttonStyleInt)
+    val buttonBgColor = if (buttonBgColorInt != null && buttonBgColorInt != 0) Color(buttonBgColorInt!!) else Color(0xFF00222E)
 
     var licenseModelPayer by remember { mutableStateOf(readLocalStorageFlag("license_model_payer") ?: "admin") }
     var userBankAccount by remember { mutableStateOf(readLocalStorageFlag("bank_account") ?: "") }
@@ -332,6 +343,40 @@ fun MemberDashboardSharedScreen(
                                         val rawLogo = row[2].jsonPrimitive.content
                                         if (rawLogo.isNotBlank() && rawLogo != "null") {
                                             serverGymLogoUri = rawLogo
+                                        }
+                                    }
+                                    if (row.size > 8) {
+                                        val rawColor = row[8].jsonPrimitive.content.toIntOrNull()
+                                        if (rawColor != null && rawColor != 0) {
+                                            accentColorInt = rawColor
+                                            saveLocalStorageFlag("gym_accent_color", rawColor.toString())
+                                        }
+                                    }
+                                    if (row.size > 9) {
+                                        val rawBg = row[9].jsonPrimitive.content.toIntOrNull()
+                                        if (rawBg != null && rawBg != 0) {
+                                            bgColorInt = rawBg
+                                            saveLocalStorageFlag("gym_bg_color", rawBg.toString())
+                                        }
+                                    }
+                                    if (row.size > 10) {
+                                        val rawStyle = row[10].jsonPrimitive.content.toIntOrNull()
+                                        if (rawStyle != null) {
+                                            buttonStyleInt = rawStyle
+                                            saveLocalStorageFlag("gym_button_style", rawStyle.toString())
+                                        }
+                                    }
+                                    if (row.size > 18) {
+                                        val rawBtnBg = row[18].jsonPrimitive.content.toIntOrNull()
+                                        if (rawBtnBg != null && rawBtnBg != 0) {
+                                            buttonBgColorInt = rawBtnBg
+                                            saveLocalStorageFlag("gym_button_bg_color", rawBtnBg.toString())
+                                        }
+                                    }
+                                    if (row.size > 19) {
+                                        val rawNavBg = row[19].jsonPrimitive.content.toIntOrNull()
+                                        if (rawNavBg != null && rawNavBg != 0) {
+                                            saveLocalStorageFlag("gym_bottom_nav_bg_color", rawNavBg.toString())
                                         }
                                     }
                                     if (row.size > 11) {
@@ -677,6 +722,9 @@ fun MemberDashboardSharedScreen(
                             licenseModelPayer = licenseModelPayer,
                             isGymLicensePaid = isGymLicensePaid,
                             gymLicenseVence = gymLicenseVence,
+                            accentColor = accentColor,
+                            shape = containerShape,
+                            containerColor = buttonBgColor,
                             onLicenciaPayClick = {
                                 if (isGymLicensePaid) {
                                     infoBannerTitle = "Licencia Activa"
@@ -834,6 +882,9 @@ fun MemberDashboardSharedScreen(
                                 iconVector = Icons.Default.FitnessCenter,
                                 iconBg = Color(0xFF0D233A),
                                 iconTint = Color(0xFF42A5F5),
+                                containerShape = containerShape,
+                                accentColor = accentColor,
+                                containerColor = buttonBgColor,
                                 modifier = Modifier.weight(1f)
                             ) {
                                 onTabSelected(3)
@@ -844,6 +895,9 @@ fun MemberDashboardSharedScreen(
                                 iconVector = Icons.Default.Timer,
                                 iconBg = Color(0xFF3B331A),
                                 iconTint = Color(0xFFFFD54F),
+                                containerShape = containerShape,
+                                accentColor = accentColor,
+                                containerColor = buttonBgColor,
                                 modifier = Modifier.weight(1f)
                             ) {
                                 showTimerDialog = true
@@ -885,9 +939,9 @@ fun MemberDashboardSharedScreen(
 
                     Box(modifier = Modifier.padding(horizontal = 20.dp)) {
                         Card(
-                            colors = CardDefaults.cardColors(containerColor = Color(0xFF001F29)),
-                            shape = RoundedCornerShape(16.dp),
-                            border = BorderStroke(1.dp, PrimaryTurquoise.copy(alpha = 0.3f)),
+                            colors = CardDefaults.cardColors(containerColor = buttonBgColor),
+                            shape = containerShape,
+                            border = BorderStroke(1.dp, accentColor.copy(alpha = 0.3f)),
                             modifier = Modifier.fillMaxWidth()
                         ) {
                             Column(modifier = Modifier.padding(20.dp)) {
@@ -902,7 +956,7 @@ fun MemberDashboardSharedScreen(
                                 
                                 if (todayRoutine != null) {
                                     Row(verticalAlignment = Alignment.CenterVertically) {
-                                        Icon(Icons.Default.FitnessCenter, contentDescription = null, tint = PrimaryTurquoise, modifier = Modifier.size(24.dp))
+                                        Icon(Icons.Default.FitnessCenter, contentDescription = null, tint = accentColor, modifier = Modifier.size(24.dp))
                                         Spacer(modifier = Modifier.width(12.dp))
                                         Text(
                                             text = todayRoutine.name,
@@ -914,8 +968,8 @@ fun MemberDashboardSharedScreen(
                                     Spacer(modifier = Modifier.height(16.dp))
                                     Button(
                                         onClick = { onTabSelected(3) },
-                                        colors = ButtonDefaults.buttonColors(containerColor = PrimaryTurquoise),
-                                        shape = RoundedCornerShape(12.dp),
+                                        colors = ButtonDefaults.buttonColors(containerColor = accentColor),
+                                        shape = containerShape,
                                         modifier = Modifier.fillMaxWidth().height(42.dp)
                                     ) {
                                         Text("VER DETALLE DE RUTINA", color = Color.Black, fontWeight = FontWeight.Bold)
@@ -934,8 +988,8 @@ fun MemberDashboardSharedScreen(
                                     Spacer(modifier = Modifier.height(16.dp))
                                     Button(
                                         onClick = { onTabSelected(3) },
-                                        colors = ButtonDefaults.buttonColors(containerColor = PrimaryTurquoise),
-                                        shape = RoundedCornerShape(12.dp),
+                                        colors = ButtonDefaults.buttonColors(containerColor = accentColor),
+                                        shape = containerShape,
                                         modifier = Modifier.fillMaxWidth().height(42.dp)
                                     ) {
                                         Text("VER TODAS MIS RUTINAS", color = Color.Black, fontWeight = FontWeight.Bold)
@@ -1307,6 +1361,9 @@ fun SharedMembershipStatusCard(
     licenseModelPayer: String = "admin",
     isGymLicensePaid: Boolean = false,
     gymLicenseVence: Long = 0L,
+    accentColor: Color = PrimaryTurquoise,
+    shape: Shape = RoundedCornerShape(20.dp),
+    containerColor: Color = Color(0xFF001F29),
     onLicenciaPayClick: () -> Unit = {},
     onMembresiaPayClick: () -> Unit = {}
 ) {
@@ -1345,8 +1402,8 @@ fun SharedMembershipStatusCard(
     val formattedRenewal = if (nextRenewalDate > 0) formatEpochDate(nextRenewalDate) else "N/A"
 
     Card(
-        colors = CardDefaults.cardColors(containerColor = Color(0xFF001F29)),
-        shape = RoundedCornerShape(20.dp),
+        colors = CardDefaults.cardColors(containerColor = containerColor),
+        shape = shape,
         border = BorderStroke(1.5.dp, statusColor),
         modifier = Modifier.fillMaxWidth()
     ) {
@@ -1553,13 +1610,16 @@ fun MemberActionSquareCard(
     iconVector: ImageVector? = null,
     iconBg: Color,
     iconTint: Color,
+    containerShape: Shape = RoundedCornerShape(18.dp),
+    accentColor: Color = PrimaryTurquoise,
+    containerColor: Color = Color(0xFF001F29),
     modifier: Modifier = Modifier,
     onClick: () -> Unit
 ) {
     Card(
-        colors = CardDefaults.cardColors(containerColor = Color(0xFF001F29)),
-        shape = RoundedCornerShape(18.dp),
-        border = BorderStroke(2.dp, PrimaryTurquoise),
+        colors = CardDefaults.cardColors(containerColor = containerColor),
+        shape = containerShape,
+        border = BorderStroke(1.5.dp, accentColor.copy(alpha = 0.5f)),
         modifier = modifier
             .height(125.dp)
             .clickable { onClick() }

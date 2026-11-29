@@ -37,8 +37,10 @@ import com.zexo.gymcopilot.ui.theme.GymCopilotTheme
 import com.zexo.gymcopilot.ui.theme.GymBackgroundGradient
 import com.zexo.gymcopilot.ui.theme.DarkBackground
 import com.zexo.gymcopilot.ui.theme.PrimaryTurquoise
+import com.zexo.gymcopilot.ui.theme.TextWhite
 import com.zexo.gymcopilot.ui.theme.LocalButtonBackgroundColor
 import com.zexo.gymcopilot.ui.theme.LocalBottomNavBackgroundColor
+import com.zexo.gymcopilot.ui.theme.LocalAppTextColor
 import androidx.compose.runtime.CompositionLocalProvider
 import com.zexo.gymcopilot.repository.AttendanceRepository
 import com.zexo.gymcopilot.repository.ScheduleRepository
@@ -88,6 +90,10 @@ class MainActivity : ComponentActivity() {
                 } else {
                     Color(0xFF00151C)
                 }
+            }
+            val textColorInt by dataStoreManager.getTextColor().collectAsState(initial = null)
+            val appTextColor = remember(textColorInt) {
+                if (textColorInt != null && textColorInt != 0) Color(textColorInt!!) else Color.White
             }
             val lockExpirationTime by dataStoreManager.getAppLockExpirationTime().collectAsState(initial = 0L)
             
@@ -195,10 +201,11 @@ class MainActivity : ComponentActivity() {
                 if (buttonColor != null && buttonColor != 0) Color(buttonColor!!) else PrimaryTurquoise
             }
 
-            GymCopilotTheme {
+            GymCopilotTheme(textColor = appTextColor) {
                 CompositionLocalProvider(
                     LocalButtonBackgroundColor provides buttonBgColor,
-                    LocalBottomNavBackgroundColor provides bottomNavBgColor
+                    LocalBottomNavBackgroundColor provides bottomNavBgColor,
+                    LocalAppTextColor provides appTextColor
                 ) {
                     val navController = rememberNavController()
                     

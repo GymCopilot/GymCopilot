@@ -149,6 +149,8 @@ fun AppearanceScreen(
     val buttonBgColor = if (savedBtnBgColor != null && savedBtnBgColor != 0) Color(savedBtnBgColor!!) else Color(0xFF00222E)
     val savedBottomNavBgColor by dataStoreManager.getBottomNavBackgroundColor().collectAsState(initial = null)
     val bottomNavBgColor = if (savedBottomNavBgColor != null && savedBottomNavBgColor != 0) Color(savedBottomNavBgColor!!) else Color(0xFF00151C)
+    val savedTextColor by dataStoreManager.getTextColor().collectAsState(initial = null)
+    val appTextColor = if (savedTextColor != null && savedTextColor != 0) Color(savedTextColor!!) else Color.White
     val buttonStyle by dataStoreManager.getButtonStyle().collectAsState(initial = 1)
     val showLogoBorder by dataStoreManager.getShowLogoBorder().collectAsState(initial = true)
     val containerShape = getButtonStyleShape(buttonStyle)
@@ -341,6 +343,19 @@ fun AppearanceScreen(
                                 scope.launch {
                                     dataStoreManager.setButtonColor(color.toArgb())
                                     repo.syncGymInfo(accentColor = color.toArgb())
+                                }
+                            }
+
+                            Spacer(Modifier.height(8.dp))
+                            Text(if (appLanguage == "Español") "Color de Letra de la App" else "App Text Color", color = TextWhite, fontWeight = FontWeight.Bold, fontSize = 14.sp)
+                            ColorSelectorGrid(t, mainColors, grayScale, rainbowColors, accentColor = accentColor, selectedColor = appTextColor, onReset = {
+                                scope.launch {
+                                    val defaultTextCol = Color.White.toArgb()
+                                    dataStoreManager.setTextColor(defaultTextCol)
+                                }
+                            }) { color ->
+                                scope.launch {
+                                    dataStoreManager.setTextColor(color.toArgb())
                                 }
                             }
 

@@ -52,6 +52,7 @@ class DataStoreManager(private val context: Context) {
         val GYM_TIKTOK = stringPreferencesKey("GYM_TIKTOK")
         val SHOW_LOGO_BORDER = booleanPreferencesKey("SHOW_LOGO_BORDER")
         val BUTTON_COLOR = intPreferencesKey("BUTTON_COLOR")
+        val TEXT_COLOR = intPreferencesKey("TEXT_COLOR")
         val BUTTON_BACKGROUND_COLOR = intPreferencesKey("BUTTON_BACKGROUND_COLOR")
         val BUTTON_STYLE = intPreferencesKey("BUTTON_STYLE") 
         val BACKGROUND_COLOR = intPreferencesKey("BACKGROUND_COLOR")
@@ -240,6 +241,10 @@ class DataStoreManager(private val context: Context) {
     suspend fun setButtonColor(color: Int) { dataStore.edit { it[BUTTON_COLOR] = color } }
     suspend fun resetButtonColor() { dataStore.edit { it.remove(BUTTON_COLOR) } }
     fun getButtonColor(): Flow<Int?> = dataStore.data.map { it[BUTTON_COLOR] }
+
+    suspend fun setTextColor(color: Int) { dataStore.edit { it[TEXT_COLOR] = color } }
+    suspend fun resetTextColor() { dataStore.edit { it.remove(TEXT_COLOR) } }
+    fun getTextColor(): Flow<Int?> = dataStore.data.map { it[TEXT_COLOR] }
 
     suspend fun setButtonBackgroundColor(color: Int) { dataStore.edit { it[BUTTON_BACKGROUND_COLOR] = color } }
     suspend fun resetButtonBackgroundColor() { dataStore.edit { it.remove(BUTTON_BACKGROUND_COLOR) } }

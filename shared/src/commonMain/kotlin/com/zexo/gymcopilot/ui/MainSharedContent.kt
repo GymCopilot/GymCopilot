@@ -737,6 +737,11 @@ fun RoleNavigationBar(
     unreadChatCount: Int = 0,
     onTabSelected: (Int) -> Unit
 ) {
+    val navBgColorInt = readLocalStorageFlag("gym_bottom_nav_bg_color")?.toIntOrNull()
+    val accentColorInt = readLocalStorageFlag("gym_accent_color")?.toIntOrNull()
+    val bottomNavBgColor = if (navBgColorInt != null && navBgColorInt != 0) Color(navBgColorInt) else Color(0xFF00151C)
+    val accentColor = if (accentColorInt != null && accentColorInt != 0) Color(accentColorInt) else PrimaryTurquoise
+
     val items = when (userRole) {
         "admin" -> listOf("Home", "Store", "Clientes", "Profesores", "Config")
         "profesor" -> listOf("Home", "Tienda", "Horarios", "Alumnos", "Rutinas", "Chat")
@@ -745,7 +750,7 @@ fun RoleNavigationBar(
 
     NavigationBar(
         modifier = Modifier.height(56.dp),
-        containerColor = Color(0xFF00151C),
+        containerColor = bottomNavBgColor,
         contentColor = TextWhite,
         windowInsets = WindowInsets(0, 0, 0, 0)
     ) {
@@ -780,7 +785,7 @@ fun RoleNavigationBar(
                         Icon(
                             painter = iconPainter,
                             contentDescription = label,
-                            tint = if (isSelected) PrimaryTurquoise else TextGray,
+                            tint = if (isSelected) accentColor else TextGray,
                             modifier = Modifier.size(20.dp)
                         )
                         if (label == "Chat" && unreadChatCount > 0) {
@@ -789,7 +794,7 @@ fun RoleNavigationBar(
                                     .size(9.dp)
                                     .offset(x = 2.dp, y = (-2).dp)
                                     .background(Color.Red, CircleShape)
-                                    .border(1.dp, Color(0xFF00151C), CircleShape)
+                                    .border(1.dp, bottomNavBgColor, CircleShape)
                             )
                         }
                     }
@@ -797,7 +802,7 @@ fun RoleNavigationBar(
                     Text(
                         text = label,
                         fontSize = 8.sp,
-                        color = if (isSelected) PrimaryTurquoise else TextGray,
+                        color = if (isSelected) accentColor else TextGray,
                         maxLines = 1
                     )
                 }

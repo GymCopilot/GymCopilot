@@ -11,7 +11,7 @@ object LockConfig {
      * 0: Desactivado.
      * 1: Activado.
      */
-    const val ANDROID_ROLE_LOCK_ENABLED = 0
+    const val ANDROID_ROLE_LOCK_ENABLED = 1
 
     /**
      * Bloqueo / Visibilidad de perfiles específico para la App Web.
@@ -39,7 +39,7 @@ object LockConfig {
      * 0: Desactivado el bloqueo / Desbloqueado (permite cambiar modalidades libremente para pruebas).
      * 1: Activado el bloqueo (fijación permanente activa, requiere clave dinámica para cambiar).
      */
-    const val LICENSE_MODEL_LOCK_ENABLED = 0
+    const val LICENSE_MODEL_LOCK_ENABLED = 1
 
     const val MP_ENABLED = true
     const val BILLING_ENABLED = 0
@@ -57,8 +57,8 @@ object LockConfig {
      */
     const val APP_ENVIRONMENT = 1
 
-    const val TEST_API_URL = "https://script.google.com/macros/s/AKfycbwq0ckKGgVuyM-HyShu85KLv0y7BbGsokX4vAU7VdtHH27seFYRqu61sedLlp3wgApG/exec"
-    const val PRODUCTION_API_URL = "https://script.google.com/macros/s/AKfycbyz74p36j9wu0c8R4Qzs0sxYuFPfN68lboA0K-2Cvzhvnt8pQ394diablRYw4B-TPs0/exec"
+    const val TEST_API_URL = "https://script.google.com/macros/s/AKfycbxvCh5PKjTfUuahkqeUlzZonFocKDYPjfYSKleLC7eiZGBdHi6-Hs6vzMJzN5X7tycX/exec"
+    const val PRODUCTION_API_URL = "https://script.google.com/macros/s/AKfycbz2vkgLKt6BOuqoqG35FdzAKMzX47S2EfOlCUa0WG-7bRgRU9pyxPe0UWUMYXkx-_eU/exec"
 
     /**
      * Estado de actualización de la App Web.

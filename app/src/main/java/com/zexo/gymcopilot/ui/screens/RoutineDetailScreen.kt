@@ -546,16 +546,17 @@ fun RoutineTimerBar(
                      !isCountdownActive && 
                      partialSeconds >= activeTargetTime
 
-    val timerAnimatedColor = remember { Animatable(TextWhite) }
+    val currentTextColor = TextWhite
+    val timerAnimatedColor = remember(currentTextColor) { Animatable(currentTextColor) }
 
-    LaunchedEffect(partialSeconds, isCountdownActive, isNearEnd, isFinished) {
+    LaunchedEffect(partialSeconds, isCountdownActive, isNearEnd, isFinished, currentTextColor) {
         if (isFinished) {
             timerAnimatedColor.animateTo(Color.Red, animationSpec = tween(300))
         } else if (isNearEnd) {
-            timerAnimatedColor.snapTo(TextWhite)
+            timerAnimatedColor.snapTo(currentTextColor)
             timerAnimatedColor.animateTo(Color.Red, animationSpec = tween(1000, easing = LinearEasing))
         } else {
-            timerAnimatedColor.animateTo(if (isCountdownActive) Color.Red else TextWhite, animationSpec = tween(300))
+            timerAnimatedColor.animateTo(if (isCountdownActive) Color.Red else currentTextColor, animationSpec = tween(300))
         }
     }
 

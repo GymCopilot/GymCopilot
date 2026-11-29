@@ -4,9 +4,11 @@ import android.app.Activity
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.darkColorScheme
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.ui.graphics.Brush
@@ -24,10 +26,10 @@ private val DarkColorScheme = darkColorScheme(
     background = DarkBackground,
     surface = SurfaceColor,
     onPrimary = Color.Black,
-    onSecondary = TextWhite,
+    onSecondary = Color.White,
     onTertiary = Color.Black,
-    onBackground = TextWhite,
-    onSurface = TextWhite,
+    onBackground = Color.White,
+    onSurface = Color.White,
     error = ErrorRed
 )
 
@@ -39,6 +41,7 @@ val GymBackgroundGradient = Brush.verticalGradient(
 
 val LocalButtonBackgroundColor = compositionLocalOf { Color(0xFF00222E) }
 val LocalBottomNavBackgroundColor = compositionLocalOf { Color(0xFF00151C) }
+val LocalAppTextColor = compositionLocalOf { Color.White }
 
 fun getButtonStyleShape(style: Int): Shape {
     return when (style) {
@@ -52,9 +55,22 @@ fun getButtonStyleShape(style: Int): Shape {
 
 @Composable
 fun GymCopilotTheme(
+    textColor: Color = LocalAppTextColor.current,
     content: @Composable () -> Unit
 ) {
-    val colorScheme = DarkColorScheme
+    val colorScheme = darkColorScheme(
+        primary = PrimaryTurquoise,
+        secondary = SecondaryGray,
+        tertiary = PrimaryTurquoise,
+        background = DarkBackground,
+        surface = SurfaceColor,
+        onPrimary = Color.Black,
+        onSecondary = textColor,
+        onTertiary = Color.Black,
+        onBackground = textColor,
+        onSurface = textColor,
+        error = ErrorRed
+    )
     val view = LocalView.current
     if (!view.isInEditMode) {
         SideEffect {
@@ -64,9 +80,13 @@ fun GymCopilotTheme(
         }
     }
 
-    MaterialTheme(
-        colorScheme = colorScheme,
-        typography = Typography,
-        content = content
-    )
+    CompositionLocalProvider(
+        LocalContentColor provides textColor
+    ) {
+        MaterialTheme(
+            colorScheme = colorScheme,
+            typography = Typography,
+            content = content
+        )
+    }
 }

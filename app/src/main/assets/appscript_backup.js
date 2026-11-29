@@ -322,7 +322,7 @@ function processAction(action, data, e) {
     }
 
     try {
-      var isSubscription = String(data.isSubscription || "").toLowerCase() === "true" && operationType === "LICENSE";
+      var isSubscription = String(data.isSubscription || "").toLowerCase() === "true" || operationType === "LICENSE" || operationType === "MEMBERSHIP";
       var webAppUrl = ScriptApp.getService().getUrl() || "";
 
       var extRefData = {

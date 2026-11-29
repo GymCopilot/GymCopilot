@@ -77,7 +77,8 @@ fun AdaptiveTimerDialog(
         onDispose { soundPool.release() }
     }
 
-    val timerAnimatedColor = remember { Animatable(TextWhite) }
+    val currentTextColor = TextWhite
+    val timerAnimatedColor = remember(currentTextColor) { Animatable(currentTextColor) }
     val infiniteTransition = rememberInfiniteTransition(label = "timer")
     
     // Animación para el parpadeo rojo
@@ -115,11 +116,11 @@ fun AdaptiveTimerDialog(
         }
     }
 
-    LaunchedEffect(isCountdownActive) {
+    LaunchedEffect(isCountdownActive, currentTextColor) {
         if (isCountdownActive) {
             timerAnimatedColor.animateTo(Color.Red, animationSpec = tween(300))
         } else {
-            timerAnimatedColor.animateTo(TextWhite, animationSpec = tween(300))
+            timerAnimatedColor.animateTo(currentTextColor, animationSpec = tween(300))
         }
     }
 

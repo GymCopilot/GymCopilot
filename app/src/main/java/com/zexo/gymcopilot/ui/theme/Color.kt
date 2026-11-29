@@ -3,12 +3,16 @@ package com.zexo.gymcopilot.ui.theme
 import androidx.compose.ui.graphics.Color
 import kotlin.math.absoluteValue
 
+import androidx.compose.runtime.Composable
+
 val DarkBackground = Color(0xFF0C1221)
 val DarkBackgroundTop = Color(0xFF1E4A5E)
 val SurfaceColor = Color(0xFF2D2D2D)
 val PrimaryTurquoise = Color(0xFF00CED1)
 val SecondaryGray = Color(0xFF8E8E93)
-val TextWhite = Color(0xFFFFFFFF)
+val TextWhite: Color
+    @Composable
+    get() = LocalAppTextColor.current
 val TextGray = Color(0xFFB0B0B0)
 val ErrorRed = Color(0xFFD32F2F)
 
