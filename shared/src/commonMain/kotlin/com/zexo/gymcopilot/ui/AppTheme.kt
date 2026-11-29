@@ -1,10 +1,24 @@
 package com.zexo.gymcopilot.ui
 
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.darkColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Shape
+import androidx.compose.ui.unit.dp
+
+fun getButtonStyleShape(style: Int): Shape {
+    return when (style) {
+        0 -> RoundedCornerShape(0.dp)
+        1 -> RoundedCornerShape(14.dp)
+        2 -> RoundedCornerShape(24.dp)
+        3 -> CircleShape
+        else -> RoundedCornerShape(14.dp)
+    }
+}
 
 val DarkBackground = Color(0xFF0C1221)
 val DarkBackgroundTop = Color(0xFF1E4A5E)
