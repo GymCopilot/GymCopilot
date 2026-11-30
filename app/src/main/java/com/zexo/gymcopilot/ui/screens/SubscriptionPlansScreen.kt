@@ -208,30 +208,53 @@ fun AddPlanDialog(
                     modifier = Modifier.fillMaxWidth(),
                     horizontalArrangement = Arrangement.spacedBy(8.dp)
                 ) {
-                    FilterChip(
-                        selected = !isCreditMode,
-                        onClick = { isCreditMode = false },
-                        label = { Text("📅 Por Tiempo (Días)", fontSize = 11.sp, fontWeight = FontWeight.Bold) },
-                        colors = FilterChipDefaults.filterChipColors(
-                            selectedContainerColor = accentColor,
-                            selectedLabelColor = Color.Black,
-                            containerColor = Color(0xFF001F29),
-                            labelColor = TextWhite
-                        ),
-                        modifier = Modifier.weight(1f)
-                    )
-                    FilterChip(
-                        selected = isCreditMode,
-                        onClick = { isCreditMode = true },
-                        label = { Text("🎟️ Por Pases / Créditos", fontSize = 11.sp, fontWeight = FontWeight.Bold) },
-                        colors = FilterChipDefaults.filterChipColors(
-                            selectedContainerColor = accentColor,
-                            selectedLabelColor = Color.Black,
-                            containerColor = Color(0xFF001F29),
-                            labelColor = TextWhite
-                        ),
-                        modifier = Modifier.weight(1f)
-                    )
+                    val timeBg = if (!isCreditMode) accentColor else LocalButtonBackgroundColor.current
+                    val timeContent = if (!isCreditMode) (if (accentColor.luminance() > 0.5f) Color.Black else Color.White) else TextWhite
+
+                    Surface(
+                        color = timeBg,
+                        shape = shape,
+                        border = BorderStroke(1.5.dp, accentColor),
+                        modifier = Modifier
+                            .weight(1f)
+                            .height(44.dp)
+                            .clip(shape)
+                            .clickable { isCreditMode = false }
+                    ) {
+                        Row(
+                            modifier = Modifier.fillMaxSize().padding(horizontal = 6.dp),
+                            horizontalArrangement = Arrangement.Center,
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            Icon(Icons.Default.CalendarMonth, contentDescription = null, tint = timeContent, modifier = Modifier.size(18.dp))
+                            Spacer(Modifier.width(6.dp))
+                            Text("Por Tiempo (Días)", color = timeContent, fontSize = 11.sp, fontWeight = FontWeight.Bold)
+                        }
+                    }
+
+                    val creditBg = if (isCreditMode) accentColor else LocalButtonBackgroundColor.current
+                    val creditContent = if (isCreditMode) (if (accentColor.luminance() > 0.5f) Color.Black else Color.White) else TextWhite
+
+                    Surface(
+                        color = creditBg,
+                        shape = shape,
+                        border = BorderStroke(1.5.dp, accentColor),
+                        modifier = Modifier
+                            .weight(1f)
+                            .height(44.dp)
+                            .clip(shape)
+                            .clickable { isCreditMode = true }
+                    ) {
+                        Row(
+                            modifier = Modifier.fillMaxSize().padding(horizontal = 6.dp),
+                            horizontalArrangement = Arrangement.Center,
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            Icon(Icons.Default.ConfirmationNumber, contentDescription = null, tint = creditContent, modifier = Modifier.size(18.dp))
+                            Spacer(Modifier.width(6.dp))
+                            Text("Por Pases / Créditos", color = creditContent, fontSize = 11.sp, fontWeight = FontWeight.Bold)
+                        }
+                    }
                 }
 
                 if (isCreditMode) {

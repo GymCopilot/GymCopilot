@@ -1,5 +1,6 @@
 package com.zexo.gymcopilot.ui
 
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -218,30 +219,53 @@ fun AddPlanSharedDialog(
                     modifier = Modifier.fillMaxWidth(),
                     horizontalArrangement = Arrangement.spacedBy(8.dp)
                 ) {
-                    FilterChip(
-                        selected = !isCreditMode,
-                        onClick = { isCreditMode = false },
-                        label = { Text("📅 Por Tiempo (Días)", fontSize = 11.sp, fontWeight = FontWeight.Bold) },
-                        colors = FilterChipDefaults.filterChipColors(
-                            selectedContainerColor = PrimaryTurquoise,
-                            selectedLabelColor = Color.Black,
-                            containerColor = Color(0xFF001F29),
-                            labelColor = TextWhite
-                        ),
-                        modifier = Modifier.weight(1f)
-                    )
-                    FilterChip(
-                        selected = isCreditMode,
-                        onClick = { isCreditMode = true },
-                        label = { Text("🎟️ Por Pases / Créditos", fontSize = 11.sp, fontWeight = FontWeight.Bold) },
-                        colors = FilterChipDefaults.filterChipColors(
-                            selectedContainerColor = PrimaryTurquoise,
-                            selectedLabelColor = Color.Black,
-                            containerColor = Color(0xFF001F29),
-                            labelColor = TextWhite
-                        ),
-                        modifier = Modifier.weight(1f)
-                    )
+                    val timeBg = if (!isCreditMode) PrimaryTurquoise else Color(0xFF001F29)
+                    val timeContent = if (!isCreditMode) Color.Black else TextWhite
+
+                    Surface(
+                        color = timeBg,
+                        shape = RoundedCornerShape(12.dp),
+                        border = BorderStroke(1.5.dp, PrimaryTurquoise),
+                        modifier = Modifier
+                            .weight(1f)
+                            .height(44.dp)
+                            .clip(RoundedCornerShape(12.dp))
+                            .clickable { isCreditMode = false }
+                    ) {
+                        Row(
+                            modifier = Modifier.fillMaxSize().padding(horizontal = 6.dp),
+                            horizontalArrangement = Arrangement.Center,
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            Icon(Icons.Default.CalendarMonth, contentDescription = null, tint = timeContent, modifier = Modifier.size(18.dp))
+                            Spacer(Modifier.width(6.dp))
+                            Text("Por Tiempo (Días)", color = timeContent, fontSize = 11.sp, fontWeight = FontWeight.Bold)
+                        }
+                    }
+
+                    val creditBg = if (isCreditMode) PrimaryTurquoise else Color(0xFF001F29)
+                    val creditContent = if (isCreditMode) Color.Black else TextWhite
+
+                    Surface(
+                        color = creditBg,
+                        shape = RoundedCornerShape(12.dp),
+                        border = BorderStroke(1.5.dp, PrimaryTurquoise),
+                        modifier = Modifier
+                            .weight(1f)
+                            .height(44.dp)
+                            .clip(RoundedCornerShape(12.dp))
+                            .clickable { isCreditMode = true }
+                    ) {
+                        Row(
+                            modifier = Modifier.fillMaxSize().padding(horizontal = 6.dp),
+                            horizontalArrangement = Arrangement.Center,
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            Icon(Icons.Default.ConfirmationNumber, contentDescription = null, tint = creditContent, modifier = Modifier.size(18.dp))
+                            Spacer(Modifier.width(6.dp))
+                            Text("Por Pases / Créditos", color = creditContent, fontSize = 11.sp, fontWeight = FontWeight.Bold)
+                        }
+                    }
                 }
 
                 if (isCreditMode) {
