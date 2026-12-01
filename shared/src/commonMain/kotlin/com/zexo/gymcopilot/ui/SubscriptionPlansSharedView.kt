@@ -311,7 +311,7 @@ fun AddPlanSharedDialog(
                                         unfocusedTextColor = TextWhite
                                     ),
                                     shape = RoundedCornerShape(10.dp),
-                                    modifier = Modifier.weight(1f),
+                                    modifier = Modifier.weight(1f).height(60.dp),
                                     singleLine = true
                                 )
                                 OutlinedTextField(
@@ -325,7 +325,7 @@ fun AddPlanSharedDialog(
                                         unfocusedTextColor = TextWhite
                                     ),
                                     shape = RoundedCornerShape(10.dp),
-                                    modifier = Modifier.weight(1f),
+                                    modifier = Modifier.weight(1f).height(60.dp),
                                     singleLine = true
                                 )
                             } else {
@@ -340,7 +340,7 @@ fun AddPlanSharedDialog(
                                         unfocusedTextColor = TextWhite
                                     ),
                                     shape = RoundedCornerShape(10.dp),
-                                    modifier = Modifier.weight(1f),
+                                    modifier = Modifier.weight(1f).height(60.dp),
                                     singleLine = true
                                 )
                                 OutlinedTextField(
@@ -354,7 +354,7 @@ fun AddPlanSharedDialog(
                                         unfocusedTextColor = TextWhite
                                     ),
                                     shape = RoundedCornerShape(10.dp),
-                                    modifier = Modifier.weight(1f),
+                                    modifier = Modifier.weight(1f).height(60.dp),
                                     singleLine = true
                                 )
                             }

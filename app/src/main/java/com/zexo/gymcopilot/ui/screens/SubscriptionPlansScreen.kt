@@ -275,26 +275,30 @@ fun AddPlanDialog(
                                     value = totalClasses, onValueChange = { totalClasses = it },
                                     label = { Text("Pases / Créditos", color = TextGray) },
                                     colors = OutlinedTextFieldDefaults.colors(focusedBorderColor = accentColor, unfocusedBorderColor = Color.White.copy(alpha = 0.1f), focusedTextColor = TextWhite, unfocusedTextColor = TextWhite),
-                                    modifier = Modifier.weight(1f)
+                                    modifier = Modifier.weight(1f).height(60.dp),
+                                    singleLine = true
                                 )
                                 OutlinedTextField(
                                     value = days, onValueChange = { days = it },
                                     label = { Text("Vencimiento (Días)", color = TextGray) },
                                     colors = OutlinedTextFieldDefaults.colors(focusedBorderColor = accentColor, unfocusedBorderColor = Color.White.copy(alpha = 0.1f), focusedTextColor = TextWhite, unfocusedTextColor = TextWhite),
-                                    modifier = Modifier.weight(1f)
+                                    modifier = Modifier.weight(1f).height(60.dp),
+                                    singleLine = true
                                 )
                             } else {
                                 OutlinedTextField(
                                     value = days, onValueChange = { days = it },
                                     label = { Text("Días", color = TextGray) },
                                     colors = OutlinedTextFieldDefaults.colors(focusedBorderColor = accentColor, unfocusedBorderColor = Color.White.copy(alpha = 0.1f), focusedTextColor = TextWhite, unfocusedTextColor = TextWhite),
-                                    modifier = Modifier.weight(1f)
+                                    modifier = Modifier.weight(1f).height(60.dp),
+                                    singleLine = true
                                 )
                                 OutlinedTextField(
                                     value = totalClasses, onValueChange = { totalClasses = it },
                                     label = { Text("Clases (opcional)", color = TextGray) },
                                     colors = OutlinedTextFieldDefaults.colors(focusedBorderColor = accentColor, unfocusedBorderColor = Color.White.copy(alpha = 0.1f), focusedTextColor = TextWhite, unfocusedTextColor = TextWhite),
-                                    modifier = Modifier.weight(1f)
+                                    modifier = Modifier.weight(1f).height(60.dp),
+                                    singleLine = true
                                 )
                             }
                         }
