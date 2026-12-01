@@ -240,6 +240,19 @@ fun AddPlanDialog(
                     )
                 }
 
+                OutlinedTextField(
+                    value = name, onValueChange = { name = it },
+                    label = { Text("Nombre del Plan", color = TextGray) },
+                    colors = OutlinedTextFieldDefaults.colors(focusedBorderColor = accentColor, unfocusedBorderColor = Color.White.copy(alpha = 0.1f), focusedTextColor = TextWhite, unfocusedTextColor = TextWhite),
+                    modifier = Modifier.fillMaxWidth()
+                )
+                OutlinedTextField(
+                    value = price, onValueChange = { price = it },
+                    label = { Text("Precio", color = TextGray) },
+                    colors = OutlinedTextFieldDefaults.colors(focusedBorderColor = accentColor, unfocusedBorderColor = Color.White.copy(alpha = 0.1f), focusedTextColor = TextWhite, unfocusedTextColor = TextWhite),
+                    modifier = Modifier.fillMaxWidth()
+                )
+
                 AnimatedContent(
                     targetState = isCreditMode,
                     transitionSpec = {

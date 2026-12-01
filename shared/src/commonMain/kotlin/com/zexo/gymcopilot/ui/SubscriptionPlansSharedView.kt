@@ -1,5 +1,8 @@
 package com.zexo.gymcopilot.ui
 
+import androidx.compose.animation.*
+import androidx.compose.animation.animateColorAsState
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -247,14 +250,6 @@ fun AddPlanSharedDialog(
                     )
                 }
 
-                if (isCreditMode) {
-                    Text(
-                        "Cada presente descontará 1 crédito/pase. El plan vencerá al agotar los créditos.",
-                        color = TextGray,
-                        fontSize = 11.sp
-                    )
-                }
-
                 OutlinedTextField(
                     value = name,
                     onValueChange = { name = it },
@@ -283,68 +278,87 @@ fun AddPlanSharedDialog(
                     modifier = Modifier.fillMaxWidth(),
                     singleLine = true
                 )
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.spacedBy(8.dp)
-                ) {
-                    if (isCreditMode) {
-                        OutlinedTextField(
-                            value = totalClasses,
-                            onValueChange = { totalClasses = it },
-                            label = { Text("Pases / Créditos", color = TextGray) },
-                            colors = OutlinedTextFieldDefaults.colors(
-                                focusedBorderColor = PrimaryTurquoise,
-                                unfocusedBorderColor = Color.White.copy(alpha = 0.1f),
-                                focusedTextColor = TextWhite,
-                                unfocusedTextColor = TextWhite
-                            ),
-                            shape = RoundedCornerShape(10.dp),
-                            modifier = Modifier.weight(1f),
-                            singleLine = true
-                        )
-                        OutlinedTextField(
-                            value = days,
-                            onValueChange = { days = it },
-                            label = { Text("Vencimiento (Días)", color = TextGray) },
-                            colors = OutlinedTextFieldDefaults.colors(
-                                focusedBorderColor = PrimaryTurquoise,
-                                unfocusedBorderColor = Color.White.copy(alpha = 0.1f),
-                                focusedTextColor = TextWhite,
-                                unfocusedTextColor = TextWhite
-                            ),
-                            shape = RoundedCornerShape(10.dp),
-                            modifier = Modifier.weight(1f),
-                            singleLine = true
-                        )
-                    } else {
-                        OutlinedTextField(
-                            value = days,
-                            onValueChange = { days = it },
-                            label = { Text("Días", color = TextGray) },
-                            colors = OutlinedTextFieldDefaults.colors(
-                                focusedBorderColor = PrimaryTurquoise,
-                                unfocusedBorderColor = Color.White.copy(alpha = 0.1f),
-                                focusedTextColor = TextWhite,
-                                unfocusedTextColor = TextWhite
-                            ),
-                            shape = RoundedCornerShape(10.dp),
-                            modifier = Modifier.weight(1f),
-                            singleLine = true
-                        )
-                        OutlinedTextField(
-                            value = totalClasses,
-                            onValueChange = { totalClasses = it },
-                            label = { Text("Clases (opcional)", color = TextGray) },
-                            colors = OutlinedTextFieldDefaults.colors(
-                                focusedBorderColor = PrimaryTurquoise,
-                                unfocusedBorderColor = Color.White.copy(alpha = 0.1f),
-                                focusedTextColor = TextWhite,
-                                unfocusedTextColor = TextWhite
-                            ),
-                            shape = RoundedCornerShape(10.dp),
-                            modifier = Modifier.weight(1f),
-                            singleLine = true
-                        )
+
+                AnimatedContent(
+                    targetState = isCreditMode,
+                    transitionSpec = {
+                        fadeIn(animationSpec = tween(300)) togetherWith fadeOut(animationSpec = tween(300))
+                    },
+                    label = "ModalitySharedFade"
+                ) { creditMode ->
+                    Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                        if (creditMode) {
+                            Text(
+                                "Cada presente descontará 1 crédito/pase. El plan vencerá al agotar los créditos.",
+                                color = TextGray,
+                                fontSize = 11.sp
+                            )
+                        }
+
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            horizontalArrangement = Arrangement.spacedBy(8.dp)
+                        ) {
+                            if (creditMode) {
+                                OutlinedTextField(
+                                    value = totalClasses,
+                                    onValueChange = { totalClasses = it },
+                                    label = { Text("Pases / Créditos", color = TextGray) },
+                                    colors = OutlinedTextFieldDefaults.colors(
+                                        focusedBorderColor = PrimaryTurquoise,
+                                        unfocusedBorderColor = Color.White.copy(alpha = 0.1f),
+                                        focusedTextColor = TextWhite,
+                                        unfocusedTextColor = TextWhite
+                                    ),
+                                    shape = RoundedCornerShape(10.dp),
+                                    modifier = Modifier.weight(1f),
+                                    singleLine = true
+                                )
+                                OutlinedTextField(
+                                    value = days,
+                                    onValueChange = { days = it },
+                                    label = { Text("Vencimiento (Días)", color = TextGray) },
+                                    colors = OutlinedTextFieldDefaults.colors(
+                                        focusedBorderColor = PrimaryTurquoise,
+                                        unfocusedBorderColor = Color.White.copy(alpha = 0.1f),
+                                        focusedTextColor = TextWhite,
+                                        unfocusedTextColor = TextWhite
+                                    ),
+                                    shape = RoundedCornerShape(10.dp),
+                                    modifier = Modifier.weight(1f),
+                                    singleLine = true
+                                )
+                            } else {
+                                OutlinedTextField(
+                                    value = days,
+                                    onValueChange = { days = it },
+                                    label = { Text("Días", color = TextGray) },
+                                    colors = OutlinedTextFieldDefaults.colors(
+                                        focusedBorderColor = PrimaryTurquoise,
+                                        unfocusedBorderColor = Color.White.copy(alpha = 0.1f),
+                                        focusedTextColor = TextWhite,
+                                        unfocusedTextColor = TextWhite
+                                    ),
+                                    shape = RoundedCornerShape(10.dp),
+                                    modifier = Modifier.weight(1f),
+                                    singleLine = true
+                                )
+                                OutlinedTextField(
+                                    value = totalClasses,
+                                    onValueChange = { totalClasses = it },
+                                    label = { Text("Clases (opcional)", color = TextGray) },
+                                    colors = OutlinedTextFieldDefaults.colors(
+                                        focusedBorderColor = PrimaryTurquoise,
+                                        unfocusedBorderColor = Color.White.copy(alpha = 0.1f),
+                                        focusedTextColor = TextWhite,
+                                        unfocusedTextColor = TextWhite
+                                    ),
+                                    shape = RoundedCornerShape(10.dp),
+                                    modifier = Modifier.weight(1f),
+                                    singleLine = true
+                                )
+                            }
+                        }
                     }
                 }
                 OutlinedTextField(
