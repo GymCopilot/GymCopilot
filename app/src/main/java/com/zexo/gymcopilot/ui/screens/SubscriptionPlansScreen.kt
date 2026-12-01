@@ -17,6 +17,9 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.animation.*
+import androidx.compose.animation.animateColorAsState
+import androidx.compose.animation.core.tween
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ColorFilter
@@ -171,8 +174,14 @@ fun PlanCard(plan: SubscriptionPlan, accentColor: Color, shape: androidx.compose
         Row(modifier = Modifier.padding(20.dp), verticalAlignment = Alignment.CenterVertically) {
             Column(modifier = Modifier.weight(1f)) {
                 Text(plan.name, color = TextWhite, fontSize = 20.sp, fontWeight = FontWeight.Black)
-                val classesText = if (plan.totalClasses != null && plan.totalClasses!! > 0) " • ${plan.totalClasses} Pases/Créditos" else ""
-                Text("$${plan.price} - ${plan.durationDays} días$classesText", color = accentColor, fontSize = 16.sp, fontWeight = FontWeight.Bold)
+                Spacer(Modifier.height(4.dp))
+                val formattedPrice = if (plan.price % 1.0 == 0.0) "$${plan.price.toLong()}" else "$${plan.price}"
+                val detailText = if (plan.totalClasses != null && plan.totalClasses!! > 0) {
+                    "$formattedPrice • ${plan.totalClasses} Pases (${plan.durationDays} días)"
+                } else {
+                    "$formattedPrice • ${plan.durationDays} días"
+                }
+                Text(detailText, color = accentColor, fontSize = 16.sp, fontWeight = FontWeight.Bold)
                 if (plan.description.isNotBlank()) {
                     Text(plan.description, color = TextGray, fontSize = 14.sp, modifier = Modifier.padding(top = 4.dp))
                 }
@@ -231,53 +240,51 @@ fun AddPlanDialog(
                     )
                 }
 
-                if (isCreditMode) {
-                    Text(
-                        "Cada presente descontará 1 crédito/pase. El plan vencerá al agotar los créditos.",
-                        color = TextGray,
-                        fontSize = 11.sp
-                    )
-                }
+                AnimatedContent(
+                    targetState = isCreditMode,
+                    transitionSpec = {
+                        fadeIn(animationSpec = tween(300)) togetherWith fadeOut(animationSpec = tween(300))
+                    },
+                    label = "ModalityFade"
+                ) { creditMode ->
+                    Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                        if (creditMode) {
+                            Text(
+                                "Cada presente descontará 1 crédito/pase. El plan vencerá al agotar los créditos.",
+                                color = TextGray,
+                                fontSize = 11.sp
+                            )
+                        }
 
-                OutlinedTextField(
-                    value = name, onValueChange = { name = it },
-                    label = { Text("Nombre del Plan", color = TextGray) },
-                    colors = OutlinedTextFieldDefaults.colors(focusedBorderColor = accentColor, unfocusedBorderColor = Color.White.copy(alpha = 0.1f), focusedTextColor = TextWhite, unfocusedTextColor = TextWhite),
-                    modifier = Modifier.fillMaxWidth()
-                )
-                OutlinedTextField(
-                    value = price, onValueChange = { price = it },
-                    label = { Text("Precio", color = TextGray) },
-                    colors = OutlinedTextFieldDefaults.colors(focusedBorderColor = accentColor, unfocusedBorderColor = Color.White.copy(alpha = 0.1f), focusedTextColor = TextWhite, unfocusedTextColor = TextWhite),
-                    modifier = Modifier.fillMaxWidth()
-                )
-                Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    if (isCreditMode) {
-                        OutlinedTextField(
-                            value = totalClasses, onValueChange = { totalClasses = it },
-                            label = { Text("Pases / Créditos", color = TextGray) },
-                            colors = OutlinedTextFieldDefaults.colors(focusedBorderColor = accentColor, unfocusedBorderColor = Color.White.copy(alpha = 0.1f), focusedTextColor = TextWhite, unfocusedTextColor = TextWhite),
-                            modifier = Modifier.weight(1f)
-                        )
-                        OutlinedTextField(
-                            value = days, onValueChange = { days = it },
-                            label = { Text("Vencimiento (Días)", color = TextGray) },
-                            colors = OutlinedTextFieldDefaults.colors(focusedBorderColor = accentColor, unfocusedBorderColor = Color.White.copy(alpha = 0.1f), focusedTextColor = TextWhite, unfocusedTextColor = TextWhite),
-                            modifier = Modifier.weight(1f)
-                        )
-                    } else {
-                        OutlinedTextField(
-                            value = days, onValueChange = { days = it },
-                            label = { Text("Días", color = TextGray) },
-                            colors = OutlinedTextFieldDefaults.colors(focusedBorderColor = accentColor, unfocusedBorderColor = Color.White.copy(alpha = 0.1f), focusedTextColor = TextWhite, unfocusedTextColor = TextWhite),
-                            modifier = Modifier.weight(1f)
-                        )
-                        OutlinedTextField(
-                            value = totalClasses, onValueChange = { totalClasses = it },
-                            label = { Text("Clases (opcional)", color = TextGray) },
-                            colors = OutlinedTextFieldDefaults.colors(focusedBorderColor = accentColor, unfocusedBorderColor = Color.White.copy(alpha = 0.1f), focusedTextColor = TextWhite, unfocusedTextColor = TextWhite),
-                            modifier = Modifier.weight(1f)
-                        )
+                        Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                            if (creditMode) {
+                                OutlinedTextField(
+                                    value = totalClasses, onValueChange = { totalClasses = it },
+                                    label = { Text("Pases / Créditos", color = TextGray) },
+                                    colors = OutlinedTextFieldDefaults.colors(focusedBorderColor = accentColor, unfocusedBorderColor = Color.White.copy(alpha = 0.1f), focusedTextColor = TextWhite, unfocusedTextColor = TextWhite),
+                                    modifier = Modifier.weight(1f)
+                                )
+                                OutlinedTextField(
+                                    value = days, onValueChange = { days = it },
+                                    label = { Text("Vencimiento (Días)", color = TextGray) },
+                                    colors = OutlinedTextFieldDefaults.colors(focusedBorderColor = accentColor, unfocusedBorderColor = Color.White.copy(alpha = 0.1f), focusedTextColor = TextWhite, unfocusedTextColor = TextWhite),
+                                    modifier = Modifier.weight(1f)
+                                )
+                            } else {
+                                OutlinedTextField(
+                                    value = days, onValueChange = { days = it },
+                                    label = { Text("Días", color = TextGray) },
+                                    colors = OutlinedTextFieldDefaults.colors(focusedBorderColor = accentColor, unfocusedBorderColor = Color.White.copy(alpha = 0.1f), focusedTextColor = TextWhite, unfocusedTextColor = TextWhite),
+                                    modifier = Modifier.weight(1f)
+                                )
+                                OutlinedTextField(
+                                    value = totalClasses, onValueChange = { totalClasses = it },
+                                    label = { Text("Clases (opcional)", color = TextGray) },
+                                    colors = OutlinedTextFieldDefaults.colors(focusedBorderColor = accentColor, unfocusedBorderColor = Color.White.copy(alpha = 0.1f), focusedTextColor = TextWhite, unfocusedTextColor = TextWhite),
+                                    modifier = Modifier.weight(1f)
+                                )
+                            }
+                        }
                     }
                 }
                 OutlinedTextField(

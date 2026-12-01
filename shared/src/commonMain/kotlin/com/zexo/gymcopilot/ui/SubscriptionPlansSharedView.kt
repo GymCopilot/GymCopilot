@@ -163,9 +163,14 @@ fun PlanSharedCard(
                     fontWeight = FontWeight.Black
                 )
                 Spacer(modifier = Modifier.height(4.dp))
-                val classesText = if (plan.totalClasses != null && plan.totalClasses!! > 0) " • ${plan.totalClasses} Pases/Créditos" else ""
+                val formattedPrice = if (plan.price % 1.0 == 0.0) "$${plan.price.toLong()}" else "$${plan.price}"
+                val detailText = if (plan.totalClasses != null && plan.totalClasses!! > 0) {
+                    "$formattedPrice • ${plan.totalClasses} Pases (${plan.durationDays} días)"
+                } else {
+                    "$formattedPrice • ${plan.durationDays} días"
+                }
                 Text(
-                    text = "$${plan.price} - ${plan.durationDays} días$classesText",
+                    text = detailText,
                     color = PrimaryTurquoise,
                     fontSize = 15.sp,
                     fontWeight = FontWeight.Bold
