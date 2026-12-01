@@ -978,14 +978,16 @@ class AttendanceRepository(
                 val name = row[1].asString
                 val price = row[2].asString.toDoubleOrNull() ?: 0.0
                 val days = row[3].asString.toIntOrNull() ?: 30
-                val desc = if (row.size() > 4) row[4].asString else ""
+                val desc = if (row.size() > 4 && !row[4].isJsonNull) row[4].asString else ""
+                val totalClasses = if (row.size() > 5 && !row[5].isJsonNull) row[5].asString.toIntOrNull() else null
 
                 remotePlans.add(SubscriptionPlan(
                     id = id,
                     name = name,
                     price = price,
                     durationDays = days,
-                    description = desc
+                    description = desc,
+                    totalClasses = totalClasses
                 ))
             }
         }

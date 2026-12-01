@@ -687,9 +687,9 @@ function processAction(action, data, e) {
     var rawPlans = data.plans || (e && e.parameter ? e.parameter.plans : null);
     var plans = (typeof rawPlans === "string") ? JSON.parse(rawPlans) : (rawPlans || []);
     sheet.clearContents();
-    sheet.appendRow(["ID", "Nombre", "Precio", "Duracion_Dias", "Descripcion", "Actualizado"]);
+    sheet.appendRow(["ID", "Nombre", "Precio", "Duracion_Dias", "Descripcion", "Clases", "Actualizado"]);
     plans.forEach(function(p) {
-      sheet.appendRow([p.id || ("plan_" + Date.now()), p.name || "", p.price || 0, p.durationDays || p.duration_days || 30, p.description || "", new Date()]);
+      sheet.appendRow([p.id || ("plan_" + Date.now()), p.name || "", p.price || 0, p.durationDays || p.duration_days || 30, p.description || "", p.totalClasses || p.classes || "", new Date()]);
     });
     SpreadsheetApp.flush();
     return createJsonResponse({ "status": "success" });
@@ -1374,7 +1374,7 @@ function getOrCreateSheet(ss, name) {
       "Rutinas":    ["Fecha", "Email_Alumno", "ID_Profesor", "Estado", "Rutina"],
       "Tienda":     ["ID", "Nombre", "Precio", "Categoría", "Imagen", "Descripción", "Contacto_Metodo", "Contacto_Tel", "Banner_Tipo", "Banner_Texto", "Actualizado"],
       "Configuracion": ["ID", "Nombre", "Logo", "Telefono", "Direccion", "Ciudad", "CP", "Pais", "Color", "BgColor", "ButtonStyle", "MostrarBordeLogo", "ClaseActiva", "Mensaje", "GimnasioAbierto", "WifiSSID1", "WifiSSID2", "WifiSSID3", "ButtonBgColor", "BottomNavBgColor", "PdfTemplate", "Actualizado"],
-      "Planes":     ["ID", "Nombre", "Precio", "Duracion_Dias", "Descripcion", "Actualizado"]
+      "Planes":     ["ID", "Nombre", "Precio", "Duracion_Dias", "Descripcion", "Clases", "Actualizado"]
     };
     if (headers[name]) sheet.appendRow(headers[name]);
   }

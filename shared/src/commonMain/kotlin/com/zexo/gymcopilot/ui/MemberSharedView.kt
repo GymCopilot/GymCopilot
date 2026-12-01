@@ -129,8 +129,9 @@ fun MemberDashboardSharedScreen(
                                 val cleanPriceStr = rawPriceStr.replace(",", ".").replace(Regex("[^0-9.]"), "")
                                 val price = cleanPriceStr.toDoubleOrNull() ?: 0.0
                                 val days = if (row.size > 3) row[3].jsonPrimitive.content.toIntOrNull() ?: 30 else 30
-                                val desc = if (row.size > 4) row[4].jsonPrimitive.content else ""
-                                plansList.add(SubscriptionPlan(id = id, name = name, price = price, durationDays = days, description = desc))
+                                val desc = if (row.size > 4 && row[4].jsonPrimitive.content != "null") row[4].jsonPrimitive.content else ""
+                                val totalClasses = if (row.size > 5 && row[5].jsonPrimitive.content != "null") row[5].jsonPrimitive.content.toIntOrNull() else null
+                                plansList.add(SubscriptionPlan(id = id, name = name, price = price, durationDays = days, description = desc, totalClasses = totalClasses))
                             }
                         }
                         plansList
@@ -171,8 +172,9 @@ fun MemberDashboardSharedScreen(
                                 val cleanPriceStr = rawPriceStr.replace(",", ".").replace(Regex("[^0-9.]"), "")
                                 val price = cleanPriceStr.toDoubleOrNull() ?: 0.0
                                 val days = if (row.size > 3) row[3].jsonPrimitive.content.toIntOrNull() ?: 30 else 30
-                                val desc = if (row.size > 4) row[4].jsonPrimitive.content else ""
-                                plansList.add(SubscriptionPlan(id = id, name = name, price = price, durationDays = days, description = desc))
+                                val desc = if (row.size > 4 && row[4].jsonPrimitive.content != "null") row[4].jsonPrimitive.content else ""
+                                val totalClasses = if (row.size > 5 && row[5].jsonPrimitive.content != "null") row[5].jsonPrimitive.content.toIntOrNull() else null
+                                plansList.add(SubscriptionPlan(id = id, name = name, price = price, durationDays = days, description = desc, totalClasses = totalClasses))
                             }
                         }
                         if (plansList.isNotEmpty()) {
