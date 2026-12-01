@@ -17,6 +17,8 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Shape
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -219,53 +221,25 @@ fun AddPlanSharedDialog(
                     modifier = Modifier.fillMaxWidth(),
                     horizontalArrangement = Arrangement.spacedBy(8.dp)
                 ) {
-                    val timeBg = if (!isCreditMode) PrimaryTurquoise else Color(0xFF001F29)
-                    val timeContent = if (!isCreditMode) Color.Black else TextWhite
-
-                    Surface(
-                        color = timeBg,
+                    PlanModalityOptionButton(
+                        title = "Por Tiempo\n(Días)",
+                        icon = Icons.Default.CalendarMonth,
+                        isSelected = !isCreditMode,
+                        accentColor = PrimaryTurquoise,
                         shape = RoundedCornerShape(12.dp),
-                        border = BorderStroke(1.5.dp, PrimaryTurquoise),
-                        modifier = Modifier
-                            .weight(1f)
-                            .height(44.dp)
-                            .clip(RoundedCornerShape(12.dp))
-                            .clickable { isCreditMode = false }
-                    ) {
-                        Row(
-                            modifier = Modifier.fillMaxSize().padding(horizontal = 6.dp),
-                            horizontalArrangement = Arrangement.Center,
-                            verticalAlignment = Alignment.CenterVertically
-                        ) {
-                            Icon(Icons.Default.CalendarMonth, contentDescription = null, tint = timeContent, modifier = Modifier.size(18.dp))
-                            Spacer(Modifier.width(6.dp))
-                            Text("Por Tiempo (Días)", color = timeContent, fontSize = 11.sp, fontWeight = FontWeight.Bold)
-                        }
-                    }
+                        modifier = Modifier.weight(1f),
+                        onClick = { isCreditMode = false }
+                    )
 
-                    val creditBg = if (isCreditMode) PrimaryTurquoise else Color(0xFF001F29)
-                    val creditContent = if (isCreditMode) Color.Black else TextWhite
-
-                    Surface(
-                        color = creditBg,
+                    PlanModalityOptionButton(
+                        title = "Por Pases /\nCréditos",
+                        icon = Icons.Default.ConfirmationNumber,
+                        isSelected = isCreditMode,
+                        accentColor = PrimaryTurquoise,
                         shape = RoundedCornerShape(12.dp),
-                        border = BorderStroke(1.5.dp, PrimaryTurquoise),
-                        modifier = Modifier
-                            .weight(1f)
-                            .height(44.dp)
-                            .clip(RoundedCornerShape(12.dp))
-                            .clickable { isCreditMode = true }
-                    ) {
-                        Row(
-                            modifier = Modifier.fillMaxSize().padding(horizontal = 6.dp),
-                            horizontalArrangement = Arrangement.Center,
-                            verticalAlignment = Alignment.CenterVertically
-                        ) {
-                            Icon(Icons.Default.ConfirmationNumber, contentDescription = null, tint = creditContent, modifier = Modifier.size(18.dp))
-                            Spacer(Modifier.width(6.dp))
-                            Text("Por Pases / Créditos", color = creditContent, fontSize = 11.sp, fontWeight = FontWeight.Bold)
-                        }
-                    }
+                        modifier = Modifier.weight(1f),
+                        onClick = { isCreditMode = true }
+                    )
                 }
 
                 if (isCreditMode) {
@@ -408,4 +382,56 @@ fun AddPlanSharedDialog(
             }
         }
     )
+}
+
+@Composable
+fun PlanModalityOptionButton(
+    title: String,
+    icon: ImageVector,
+    isSelected: Boolean,
+    accentColor: Color,
+    shape: Shape,
+    modifier: Modifier = Modifier,
+    onClick: () -> Unit
+) {
+    Surface(
+        modifier = modifier
+            .height(56.dp)
+            .clip(shape)
+            .border(
+                width = if (isSelected) 2.dp else 1.dp,
+                color = if (isSelected) accentColor else accentColor.copy(alpha = 0.3f),
+                shape = shape
+            )
+            .clickable { onClick() },
+        color = if (isSelected) Color(0xFF002C3A) else Color(0xFF001F29)
+    ) {
+        Row(
+            modifier = Modifier.fillMaxSize().padding(horizontal = 10.dp),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Surface(
+                color = if (isSelected) accentColor else accentColor.copy(alpha = 0.15f),
+                shape = CircleShape,
+                modifier = Modifier.size(32.dp)
+            ) {
+                Box(contentAlignment = Alignment.Center) {
+                    Icon(
+                        imageVector = icon,
+                        contentDescription = null,
+                        tint = if (isSelected) Color.Black else accentColor,
+                        modifier = Modifier.size(18.dp)
+                    )
+                }
+            }
+            Spacer(Modifier.width(8.dp))
+            Text(
+                text = title,
+                color = TextWhite,
+                fontSize = 11.sp,
+                fontWeight = if (isSelected) FontWeight.Black else FontWeight.Bold,
+                lineHeight = 13.sp
+            )
+        }
+    }
 }
