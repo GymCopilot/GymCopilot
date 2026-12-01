@@ -303,7 +303,7 @@ fun AddPlanSharedDialog(
                                 OutlinedTextField(
                                     value = totalClasses,
                                     onValueChange = { totalClasses = it },
-                                    label = { Text("Pases / Créditos", color = TextGray) },
+                                    label = { Text("Pases", color = TextGray) },
                                     colors = OutlinedTextFieldDefaults.colors(
                                         focusedBorderColor = PrimaryTurquoise,
                                         unfocusedBorderColor = Color.White.copy(alpha = 0.1f),
@@ -311,13 +311,13 @@ fun AddPlanSharedDialog(
                                         unfocusedTextColor = TextWhite
                                     ),
                                     shape = RoundedCornerShape(10.dp),
-                                    modifier = Modifier.weight(1f).height(60.dp),
+                                    modifier = Modifier.weight(1f).height(64.dp),
                                     singleLine = true
                                 )
                                 OutlinedTextField(
                                     value = days,
                                     onValueChange = { days = it },
-                                    label = { Text("Vencimiento (Días)", color = TextGray) },
+                                    label = { Text("Vence (Días)", color = TextGray) },
                                     colors = OutlinedTextFieldDefaults.colors(
                                         focusedBorderColor = PrimaryTurquoise,
                                         unfocusedBorderColor = Color.White.copy(alpha = 0.1f),
@@ -325,7 +325,7 @@ fun AddPlanSharedDialog(
                                         unfocusedTextColor = TextWhite
                                     ),
                                     shape = RoundedCornerShape(10.dp),
-                                    modifier = Modifier.weight(1f).height(60.dp),
+                                    modifier = Modifier.weight(1f).height(64.dp),
                                     singleLine = true
                                 )
                             } else {
@@ -340,13 +340,13 @@ fun AddPlanSharedDialog(
                                         unfocusedTextColor = TextWhite
                                     ),
                                     shape = RoundedCornerShape(10.dp),
-                                    modifier = Modifier.weight(1f).height(60.dp),
+                                    modifier = Modifier.weight(1f).height(64.dp),
                                     singleLine = true
                                 )
                                 OutlinedTextField(
                                     value = totalClasses,
                                     onValueChange = { totalClasses = it },
-                                    label = { Text("Clases (opcional)", color = TextGray) },
+                                    label = { Text("Clases (opc.)", color = TextGray) },
                                     colors = OutlinedTextFieldDefaults.colors(
                                         focusedBorderColor = PrimaryTurquoise,
                                         unfocusedBorderColor = Color.White.copy(alpha = 0.1f),
@@ -354,7 +354,7 @@ fun AddPlanSharedDialog(
                                         unfocusedTextColor = TextWhite
                                     ),
                                     shape = RoundedCornerShape(10.dp),
-                                    modifier = Modifier.weight(1f).height(60.dp),
+                                    modifier = Modifier.weight(1f).height(64.dp),
                                     singleLine = true
                                 )
                             }
