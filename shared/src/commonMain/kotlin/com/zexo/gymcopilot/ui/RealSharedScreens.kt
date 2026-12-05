@@ -310,10 +310,7 @@ fun RealAdminDashboardView(
                         }
                         Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                             RealGridButton("ASISTENCIA", "QR Admin", painterResource(Res.drawable.ic_qr), PrimaryTurquoise, Modifier.weight(1f)) {}
-                            Row(modifier = Modifier.weight(1f), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                                RealGridButton("RUTINAS", "Gestión", painterResource(Res.drawable.fitness_center), Color(0xFF42A5F5), Modifier.weight(1f)) { onTabSelected(4) }
-                                RealGridButton("SCAN", "Asistencia", painterResource(Res.drawable.ic_scan), PrimaryTurquoise, Modifier.weight(1f)) {}
-                            }
+                            RealGridButton("SCAN", "Asistencia", painterResource(Res.drawable.ic_scan), PrimaryTurquoise, Modifier.weight(1f)) {}
                         }
                     }
                 }
