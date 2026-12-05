@@ -117,6 +117,7 @@ fun AdminDashboardScreen(
     onProfessorsClick: () -> Unit = {},
     onScheduleClick: () -> Unit = {},
     onSubscriptionsClick: () -> Unit = {},
+    onRoutinesClick: () -> Unit = {},
     attendanceRepository: AttendanceRepository? = null,
     scheduleRepository: ScheduleRepository? = null,
     googleCloudRepository: GoogleCloudRepository? = null
@@ -851,7 +852,7 @@ fun AdminDashboardScreen(
                             MetricData(t["active"] ?: "", activeCount.toString(), Icons.Default.Person, Color(0xFF4CAF50)) { onMembersClick("ACTIVO") },
                             MetricData(t["ast"] ?: "", attendanceTodayCount.toString(), Icons.AutoMirrored.Filled.FactCheck, Color(0xFF9C27B0)),
                             MetricData("Gestión", "HORARIOS", Icons.Default.Schedule, Color(0xFFE91E63)) { onScheduleClick() },
-                            MetricData(t["show_qr"] ?: "Gym QR", "ASISTENCIA", Icons.Default.QrCode2, accentColor) { showQrDialog = true },
+                            MetricData("Gestión", "RUTINAS", Icons.Default.FitnessCenter, Color(0xFF42A5F5)) { onRoutinesClick() },
                             MetricData(t["scan_member"] ?: "Asistencia", "SCAN", Icons.Default.QrCodeScanner, accentColor) {
                                 if (ContextCompat.checkSelfPermission(context, Manifest.permission.CAMERA) == PackageManager.PERMISSION_GRANTED) {
                                     showScanner = true
@@ -1817,6 +1818,38 @@ fun AdminDashboardScreen(
                             lineHeight = 16.sp,
                             modifier = Modifier.padding(10.dp)
                         )
+                    }
+                    Spacer(Modifier.height(10.dp))
+                    Card(
+                        colors = CardDefaults.cardColors(containerColor = Color(0xFF001F29)),
+                        border = BorderStroke(1.dp, accentColor.copy(alpha = 0.5f)),
+                        shape = RoundedCornerShape(8.dp)
+                    ) {
+                        Column(modifier = Modifier.padding(10.dp)) {
+                            Text(
+                                text = "💡 ¿Qué pasa cuando Google pide verificar la app?",
+                                color = accentColor,
+                                fontSize = 13.sp,
+                                fontWeight = FontWeight.Bold
+                            )
+                            Spacer(Modifier.height(4.dp))
+                            Text(
+                                text = "Al configurar tu base de datos por primera vez, es posible que Google muestre una advertencia que dice 'Google no verificó esta app'.\n\nQueremos transmitirte absoluta tranquilidad: Esto es 100% normal y seguro. Este aviso aparece porque tu base de datos se crea de forma privada y exclusiva con tus propios datos personalizados para tu gimnasio, el cual aún no está publicado en la tienda pública de Google.\n\n¿Cómo continuar sin problemas?\n1. Tocá en 'Configuración avanzada'.\n2. Luego hacé clic en 'Ir a GymCopilot (no seguro)' (el nombre de tu app).\n\nSi tenés alguna duda, pregunta o preferís que te guiemos paso a paso, comunicate con nosotros por WhatsApp al 2266486794 y te atenderemos con gusto.",
+                                color = TextWhite,
+                                fontSize = 11.sp,
+                                lineHeight = 16.sp
+                            )
+                            Spacer(Modifier.height(6.dp))
+                            TextButton(
+                                onClick = {
+                                    val intent = Intent(Intent.ACTION_VIEW, Uri.parse("https://wa.me/5492266486794?text=Hola,%20tengo%20una%20consulta%20sobre%20la%20verificaci%C3%B3n%20de%20Google"))
+                                    context.startActivity(intent)
+                                },
+                                contentPadding = PaddingValues(0.dp)
+                            ) {
+                                Text("💬 Consultar por WhatsApp (2266486794)", color = Color(0xFF4CAF50), fontSize = 12.sp, fontWeight = FontWeight.Bold)
+                            }
+                        }
                     }
                 }
             },
