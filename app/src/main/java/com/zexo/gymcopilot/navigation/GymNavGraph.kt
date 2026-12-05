@@ -216,7 +216,6 @@ fun GymNavGraph(
                 onProfessorsClick = onAdminProfessors,
                 onScheduleClick = { navController.navigate(Screen.ManageSchedule.route) },
                 onSubscriptionsClick = { navController.navigate(Screen.SubscriptionPlans.route) },
-                onRoutinesClick = { navController.navigate(Screen.Routines.route) },
                 attendanceRepository = attendanceRepository,
                 scheduleRepository = scheduleRepository,
                 googleCloudRepository = googleCloudRepository

@@ -309,8 +309,11 @@ fun RealAdminDashboardView(
                             RealGridButton("HORARIOS", "Gestión", painterResource(Res.drawable.ic_schedule), Color(0xFFEC407A), Modifier.weight(1f)) {}
                         }
                         Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                            RealGridButton("RUTINAS", "Gestión", painterResource(Res.drawable.fitness_center), Color(0xFF42A5F5), Modifier.weight(1f)) { onTabSelected(4) }
-                            RealGridButton("SCAN", "Asistencia", painterResource(Res.drawable.ic_scan), PrimaryTurquoise, Modifier.weight(1f)) {}
+                            RealGridButton("ASISTENCIA", "QR Admin", painterResource(Res.drawable.ic_qr), PrimaryTurquoise, Modifier.weight(1f)) {}
+                            Row(modifier = Modifier.weight(1f), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                                RealGridButton("RUTINAS", "Gestión", painterResource(Res.drawable.fitness_center), Color(0xFF42A5F5), Modifier.weight(1f)) { onTabSelected(4) }
+                                RealGridButton("SCAN", "Asistencia", painterResource(Res.drawable.ic_scan), PrimaryTurquoise, Modifier.weight(1f)) {}
+                            }
                         }
                     }
                 }
@@ -335,7 +338,6 @@ fun RealAdminDashboardView(
             onDeleteProfessor = { id -> professorsList = professorsList.filter { it.id != id } },
             onChatClick = { email -> }
         )
-        4 -> FullRoutinesSection()
         else -> FullSettingsSection()
     }
 }
