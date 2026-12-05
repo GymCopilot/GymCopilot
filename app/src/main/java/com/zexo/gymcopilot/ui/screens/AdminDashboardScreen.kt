@@ -853,6 +853,7 @@ fun AdminDashboardScreen(
                             MetricData(t["ast"] ?: "", attendanceTodayCount.toString(), Icons.AutoMirrored.Filled.FactCheck, Color(0xFF9C27B0)),
                             MetricData("Gestión", "HORARIOS", Icons.Default.Schedule, Color(0xFFE91E63)) { onScheduleClick() },
                             MetricData("Gestión", "RUTINAS", Icons.Default.FitnessCenter, Color(0xFF42A5F5)) { onRoutinesClick() },
+                            MetricData(t["show_qr"] ?: "Gym QR", "ASISTENCIA", Icons.Default.QrCode2, accentColor) { showQrDialog = true },
                             MetricData(t["scan_member"] ?: "Asistencia", "SCAN", Icons.Default.QrCodeScanner, accentColor) {
                                 if (ContextCompat.checkSelfPermission(context, Manifest.permission.CAMERA) == PackageManager.PERMISSION_GRANTED) {
                                     showScanner = true
@@ -2448,12 +2449,13 @@ fun MetricsGridSection(
             }
         }
 
-        for (i in metrics.indices step 2) {
+        val standardCount = if (metrics.size >= 9) 6 else metrics.size
+        for (i in 0 until standardCount step 2) {
             Row(horizontalArrangement = Arrangement.spacedBy(16.dp)) {
                 val data1 = metrics[i]
                 val guardedData1 = data1.copy(onClick = data1.onClick?.let { orig -> { checkLock(orig)() } })
                 SmallMetricCard(guardedData1, Modifier.weight(1f), accentColor, shape)
-                if (i + 1 < metrics.size) {
+                if (i + 1 < standardCount) {
                     val data2 = metrics[i + 1]
                     val guardedData2 = data2.copy(onClick = data2.onClick?.let { orig -> { checkLock(orig)() } })
                     SmallMetricCard(guardedData2, Modifier.weight(1f), accentColor, shape)
@@ -2750,6 +2752,33 @@ fun MetricsGridSection(
                 }
             } else if (i == 4) {
                 HorizontalDivider(modifier = Modifier.padding(vertical = 8.dp), thickness = 0.5.dp, color = Color.White.copy(alpha = 0.12f))
+            }
+        }
+
+        // BARRAS / TARJETAS DE RUTINAS Y ASISTENCIA (RUTINAS a la izquierda, y divididos Gym QR + SCAN a la derecha)
+        if (metrics.size >= 9) {
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(16.dp),
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                val rutinasData = metrics[6]
+                val guardedRutinas = rutinasData.copy(onClick = rutinasData.onClick?.let { orig -> { checkLock(orig)() } })
+                SmallMetricCard(guardedRutinas, Modifier.weight(1f), accentColor, shape)
+
+                Row(
+                    modifier = Modifier.weight(1f),
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    val qrData = metrics[7]
+                    val guardedQr = qrData.copy(onClick = qrData.onClick?.let { orig -> { checkLock(orig)() } })
+                    SmallMetricCard(guardedQr, Modifier.weight(1f), accentColor, shape)
+
+                    val scanData = metrics[8]
+                    val guardedScan = scanData.copy(onClick = scanData.onClick?.let { orig -> { checkLock(orig)() } })
+                    SmallMetricCard(guardedScan, Modifier.weight(1f), accentColor, shape)
+                }
             }
         }
     }
